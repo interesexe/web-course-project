@@ -1,0 +1,213 @@
+/* ---------- BASE ---------- */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f2f3f5;
+    max-width: 900px;
+    margin: 40px auto;
+    color: #222;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+h1 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- ADD BUTTON ---------- */
+.add-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #4a6cf7;
+    background: white;
+    color: #4a6cf7;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #4a6cf7;
+    color: white;
+}
+
+/* ---------- FORM ---------- */
+.note-form {
+    background: #fffdf5;
+    border: 1px solid #e7ddaa;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.hidden {
+    display: none;
+}
+
+input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d6cfa3;
+    font-family: inherit;
+    background: #fffef8;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4a6cf7;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* ---------- FORM BUTTONS ---------- */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #cfcfcf;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #f0f0f0;
+}
+
+.btn.primary {
+    border-color: #4a6cf7;
+    color: #4a6cf7;
+}
+
+.btn.primary:hover {
+    background: #4a6cf7;
+    color: white;
+}
+
+.btn.danger {
+    border-color: #e03131;
+    color: #e03131;
+}
+
+.btn.danger:hover {
+    background: #e03131;
+    color: white;
+}
+
+/* ---------- GRID ---------- */
+#tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* ---------- CARD ---------- */
+.task-card {
+    background: #fff9db;
+    border: 1px solid #f0e4a8;
+    border-radius: 12px;
+
+    /* ВАЖНО: место под кнопку ✏️ */
+    padding: 14px 14px 44px 36px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.06),
+        0 6px 12px rgba(0,0,0,0.05);
+}
+
+/* бумажная текстура */
+.task-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,0.015),
+            rgba(0,0,0,0.015) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+
+/* ---------- COMPLETED ---------- */
+.task-card.completed {
+    opacity: 0.6;
+}
+
+.task-card.completed .task-title,
+.task-card.completed .task-description {
+    text-decoration: line-through;
+}
+
+/* ---------- CHECKBOX ---------- */
+.task-checkbox {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+/* ---------- TEXT ---------- */
+.task-title {
+    font-weight: 600;
+}
+
+.task-description {
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ---------- EDIT BUTTON ---------- */
+.edit-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    border: 1px solid #4a6cf7;
+    background: white;
+    color: #4a6cf7;
+
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn:hover {
+    background: #4a6cf7;
+    color: white;
+}

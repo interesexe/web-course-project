@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задачи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Задачи</h1>
+    <button id="add-btn" class="add-btn">+</button>
+</div>
+
+<!-- ФОРМА -->
+<div id="add-form" class="note-form hidden">
+    <input
+        id="title"
+        placeholder="Заголовок задачи"
+        maxlength="45"
+    >
+
+    <textarea
+        id="description"
+        placeholder="Описание задачи"
+        rows="4"
+    ></textarea>
+
+    <input
+        id="assignee"
+        placeholder="Исполнитель"
+        maxlength="10"
+    >
+
+    <div class="form-actions">
+        <button id="delete-btn" class="btn danger">Удалить</button>
+        <div class="spacer"></div>
+        <button id="cancel-btn" class="btn">Отмена</button>
+        <button id="save-btn" class="btn primary">Сохранить</button>
+    </div>
+</div>
+
+<!-- ДОСКА -->
+<div class="board">
+    <div class="column">
+        <h2>Не готово</h2>
+        <div id="todo"></div>
+    </div>
+
+    <div class="column">
+        <h2>В процессе</h2>
+        <div id="progress"></div>
+    </div>
+
+    <div class="column">
+        <h2>Выполнено</h2>
+        <div id="done"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

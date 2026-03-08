@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заметки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Заметки</h1>
+    <button id="add-btn" class="add-btn">+</button>
+</div>
+
+<div id="add-form" class="note-form hidden">
+    <!-- 22 символа -->
+    <input
+        type="text"
+        id="title"
+        placeholder="Заголовок заметки"
+        maxlength="22"
+    >
+
+    <!-- ~120 символов -->
+    <textarea
+        id="description"
+        placeholder="Описание заметки"
+        maxlength="120"
+    ></textarea>
+
+    <div class="form-actions">
+        <button id="delete-btn" class="btn danger">Удалить</button>
+        <div class="spacer"></div>
+        <button id="cancel-btn" class="btn">Отмена</button>
+        <button id="save-btn" class="btn primary">Сохранить</button>
+    </div>
+</div>
+
+<div id="tasks-grid"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
