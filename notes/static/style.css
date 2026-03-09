@@ -7,6 +7,48 @@ body {
     color: #222;
 }
 
+
+/* ---------- TOPBAR ---------- */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:18px;
+}
+
+.brand-block{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo{
+height:60px;
+}
+
+.brand{
+font-size:22px;
+font-weight:600;
+}
+
+.menu{
+display:flex;
+gap:18px;
+}
+
+.menu a{
+text-decoration:none;
+color:#444;
+font-weight:500;
+}
+
+.menu a:hover{
+color:black;
+}
+
+
 /* ---------- HEADER ---------- */
 .header {
     display: flex;
@@ -19,6 +61,7 @@ h1 {
     margin: 0;
     font-weight: 600;
 }
+
 
 /* ---------- ADD BUTTON ---------- */
 .add-btn {
@@ -36,6 +79,7 @@ h1 {
     background: #4a6cf7;
     color: white;
 }
+
 
 /* ---------- FORM ---------- */
 .note-form {
@@ -74,6 +118,7 @@ textarea {
     min-height: 80px;
     resize: vertical;
 }
+
 
 /* ---------- FORM BUTTONS ---------- */
 .form-actions {
@@ -118,6 +163,7 @@ textarea {
     color: white;
 }
 
+
 /* ---------- GRID ---------- */
 #tasks-grid {
     display: grid;
@@ -125,13 +171,13 @@ textarea {
     gap: 16px;
 }
 
+
 /* ---------- CARD ---------- */
 .task-card {
     background: #fff9db;
     border: 1px solid #f0e4a8;
     border-radius: 12px;
 
-    /* ВАЖНО: место под кнопку ✏️ */
     padding: 14px 14px 44px 36px;
 
     position: relative;
@@ -143,6 +189,7 @@ textarea {
         0 1px 2px rgba(0,0,0,0.06),
         0 6px 12px rgba(0,0,0,0.05);
 }
+
 
 /* бумажная текстура */
 .task-card::after {
@@ -161,6 +208,7 @@ textarea {
         );
 }
 
+
 /* ---------- COMPLETED ---------- */
 .task-card.completed {
     opacity: 0.6;
@@ -171,12 +219,14 @@ textarea {
     text-decoration: line-through;
 }
 
+
 /* ---------- CHECKBOX ---------- */
 .task-checkbox {
     position: absolute;
     top: 12px;
     left: 12px;
 }
+
 
 /* ---------- TEXT ---------- */
 .task-title {
@@ -188,6 +238,7 @@ textarea {
     white-space: pre-wrap;
     word-break: break-word;
 }
+
 
 /* ---------- EDIT BUTTON ---------- */
 .edit-btn {
@@ -210,4 +261,76 @@ textarea {
 .edit-btn:hover {
     background: #4a6cf7;
     color: white;
+}
+/* ---------- BIG PAGE ---------- */
+
+.page{
+margin-top:20px;
+}
+
+.big-note{
+
+background:#fff9db;
+border:1px solid #f0e4a8;
+border-radius:14px;
+
+padding:28px;
+
+position:relative;
+
+box-shadow:
+0 1px 2px rgba(0,0,0,0.06),
+0 8px 18px rgba(0,0,0,0.05);
+
+line-height:1.6;
+
+}
+
+/* бумажная текстура */
+
+.big-note::after{
+
+content:"";
+
+position:absolute;
+inset:0;
+
+border-radius:14px;
+
+pointer-events:none;
+
+background-image:
+repeating-linear-gradient(
+0deg,
+rgba(0,0,0,0.015),
+rgba(0,0,0,0.015) 1px,
+transparent 1px,
+transparent 4px
+);
+
+}
+
+.big-note h2{
+
+margin-top:0;
+font-size:28px;
+font-weight:600;
+
+}
+
+/* ---------- HELP ITEMS ---------- */
+
+.help-item{
+
+display:flex;
+align-items:center;
+gap:16px;
+
+margin:18px 0;
+}
+
+.small{
+width:30px;
+height:30px;
+font-size:20px;
 }

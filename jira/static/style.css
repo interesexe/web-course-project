@@ -1,23 +1,69 @@
+/* ---------- BASE ---------- */
 body {
-    font-family: system-ui;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background: #faeef2;
-    margin: 30px;
+    max-width: 1200px;
+    margin: 30px auto;
     color: #222;
 }
 
-/* HEADER */
+
+/* ---------- TOPBAR ---------- */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:18px;
+}
+
+.brand-block{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo{
+height:60px;
+}
+
+.brand{
+font-size:22px;
+font-weight:600;
+}
+
+.menu{
+display:flex;
+gap:18px;
+}
+
+.menu a{
+text-decoration:none;
+color:#444;
+font-weight:500;
+}
+
+.menu a:hover{
+color:black;
+}
+
+
+/* ---------- HEADER ---------- */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-left: 8px;
+    margin-bottom: 12px;
 }
 
 h1 {
-    margin: 0 0 12px 0;
+    margin: 0;
+    font-weight: 600;
 }
 
-/* ADD BUTTON */
+
+/* ---------- ADD BUTTON ---------- */
 .add-btn {
     width: 40px;
     height: 40px;
@@ -29,36 +75,52 @@ h1 {
     cursor: pointer;
 }
 
-/* FORM */
+.add-btn:hover {
+    background: #4a6cf7;
+    color: white;
+}
+
+
+/* ---------- FORM ---------- */
 .note-form {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 14px;
-    margin: 16px 8px;
+    background: #fffdf5;
+    border: 1px solid #e7ddaa;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
 }
 
 .hidden {
     display: none;
 }
 
-input,
-textarea {
-    padding: 8px;
+input, textarea {
+    padding: 10px;
     border-radius: 6px;
-    border: 1px solid #ccc;
+    border: 1px solid #d6cfa3;
     font-family: inherit;
+    background: #fffef8;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4a6cf7;
 }
 
 textarea {
+    min-height: 80px;
     resize: vertical;
-    min-height: 60px;
 }
 
-/* FORM BUTTONS */
+
+/* ---------- FORM BUTTONS ---------- */
 .form-actions {
     display: flex;
     align-items: center;
@@ -72,9 +134,13 @@ textarea {
 .btn {
     padding: 6px 14px;
     border-radius: 6px;
-    border: 1px solid #ccc;
-    background: white;
+    border: 1px solid #cfcfcf;
+    background: #ffffff;
     cursor: pointer;
+}
+
+.btn:hover {
+    background: #f0f0f0;
 }
 
 .btn.primary {
@@ -97,7 +163,8 @@ textarea {
     color: white;
 }
 
-/* BOARD */
+
+/* ---------- BOARD COLUMNS ---------- */
 .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -105,16 +172,14 @@ textarea {
     margin-left: 8px;
 }
 
-/* COLUMN */
 .column {
     background: #fff;
     border-radius: 10px;
-    padding: 0; /* важно */
+    padding: 0;
     display: flex;
     flex-direction: column;
 }
 
-/* COLUMN HEADER */
 .column h2 {
     margin: 0;
     padding: 12px 16px;
@@ -126,12 +191,12 @@ textarea {
     border-top-right-radius: 10px;
 }
 
-/* COLUMN CONTENT */
 .column > div {
     padding: 12px 12px 16px 16px;
 }
 
-/* TASK */
+
+/* ---------- TASK CARD ---------- */
 .task {
     background: white;
     border: 1px solid #ddd;
@@ -139,9 +204,28 @@ textarea {
     padding: 12px 12px 56px 12px;
     margin-bottom: 10px;
     position: relative;
+    cursor: pointer;
 }
 
-/* TEXT */
+/* бумажная текстура */
+.task::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,0.015),
+            rgba(0,0,0,0.015) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+
+
+/* ---------- TASK TEXT ---------- */
 .task-title {
     font-weight: 600;
     margin-bottom: 6px;
@@ -157,7 +241,8 @@ textarea {
     word-break: break-word;
 }
 
-/* FOOTER */
+
+/* ---------- TASK FOOTER ---------- */
 .task-footer {
     position: absolute;
     bottom: 10px;
@@ -170,7 +255,6 @@ textarea {
     gap: 8px;
 }
 
-/* STATUS */
 .status-select {
     width: 100%;
     padding: 4px 6px;
@@ -178,6 +262,7 @@ textarea {
     border: 1px solid #ccc;
     background: #fff;
     font-size: 13px;
+    cursor: pointer;
 
     white-space: nowrap;
     overflow: hidden;
@@ -194,7 +279,6 @@ textarea {
     background-repeat: no-repeat;
 }
 
-/* ASSIGNEE */
 .assignee {
     justify-self: end;
     font-size: 12px;
@@ -205,7 +289,8 @@ textarea {
     background: #fafafa;
 }
 
-/* EDIT */
+
+/* ---------- EDIT BUTTON ---------- */
 .edit-btn {
     justify-self: end;
     border: 1px solid #4a6cf7;
@@ -215,9 +300,48 @@ textarea {
     width: 24px;
     height: 24px;
     cursor: pointer;
+    padding: 0;
 }
 
 .edit-btn:hover {
     background: #4a6cf7;
     color: white;
+}
+/* ---------- BIG PAGE ---------- */
+
+.page{
+    margin-top: 20px;
+}
+
+.big-note{
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.big-note h2{
+    margin-top: 0;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* ---------- HELP ITEMS ---------- */
+
+.help-item{
+
+display:flex;
+align-items:center;
+gap:16px;
+
+margin:18px 0;
+}
+
+.small{
+width:30px;
+height:30px;
+font-size:20px;
 }

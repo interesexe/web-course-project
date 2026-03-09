@@ -1,63 +1,228 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Задачи</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Делодром</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<!-- ---------- TOPBAR ---------- -->
+
+<div class="topbar">
+
+    <div class="brand-block">
+        <img src="делодром.png" class="logo">
+        <span class="brand">Делодром</span>
+    </div>
+
+    <nav class="menu">
+        <a href="#" id="menu-home">Главная</a>
+        <a href="#" id="menu-help">Помощь</a>
+        <a href="#" id="menu-about">О проекте</a>
+    </nav>
+
+</div>
+
+<!-- ---------- ГЛАВНАЯ ---------- -->
+
+<div id="page-home">
+
 <div class="header">
-    <h1>Задачи</h1>
-    <button id="add-btn" class="add-btn">+</button>
+<h1>Новая задача</h1>
+<button id="add-btn" class="add-btn">+</button>
 </div>
 
-<!-- ФОРМА -->
+
 <div id="add-form" class="note-form hidden">
-    <input
-        id="title"
-        placeholder="Заголовок задачи"
-        maxlength="45"
-    >
 
-    <textarea
-        id="description"
-        placeholder="Описание задачи"
-        rows="4"
-    ></textarea>
+<input
+type="text"
+id="title"
+placeholder="Название задачи"
+maxlength="22"
+>
 
-    <input
-        id="assignee"
-        placeholder="Исполнитель"
-        maxlength="10"
-    >
+<textarea
+id="description"
+placeholder="Описание задачи"
+maxlength="120"
+></textarea>
 
-    <div class="form-actions">
-        <button id="delete-btn" class="btn danger">Удалить</button>
-        <div class="spacer"></div>
-        <button id="cancel-btn" class="btn">Отмена</button>
-        <button id="save-btn" class="btn primary">Сохранить</button>
-    </div>
+<input
+type="text"
+id="assignee"
+placeholder="Исполнитель"
+maxlength="10"
+>
+
+<div class="form-actions">
+
+<button id="delete-btn" class="btn danger">Удалить</button>
+
+<div class="spacer"></div>
+
+<button id="cancel-btn" class="btn">Отмена</button>
+
+<button id="save-btn" class="btn primary">Сохранить</button>
+
 </div>
 
-<!-- ДОСКА -->
+</div>
+
+
 <div class="board">
-    <div class="column">
-        <h2>Не готово</h2>
-        <div id="todo"></div>
-    </div>
 
-    <div class="column">
-        <h2>В процессе</h2>
-        <div id="progress"></div>
-    </div>
-
-    <div class="column">
-        <h2>Выполнено</h2>
-        <div id="done"></div>
-    </div>
+<div class="column">
+<h2>Не готово</h2>
+<div id="todo"></div>
 </div>
+
+<div class="column">
+<h2>В процессе</h2>
+<div id="progress"></div>
+</div>
+
+<div class="column">
+<h2>Выполнено</h2>
+<div id="done"></div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ---------- ПОМОЩЬ ---------- -->
+
+<div id="page-help" class="page hidden">
+
+<div class="big-note">
+
+<h2>Как пользоваться</h2>
+
+<p>
+Делодром — простое приложение для управления задачами.
+</p>
+
+<p>
+Каждая задача отображается в виде карточки.
+</p>
+
+<ul>
+<li><b>Не готово</b> — задачи, которые ещё не начаты</li>
+<li><b>В процессе</b> — задачи, над которыми ведётся работа</li>
+<li><b>Выполнено</b> — завершённые задачи</li>
+</ul>
+
+<div class="help-item">
+
+<button class="add-btn small">+</button>
+
+<div>
+<b>Добавление задачи</b><br>
+Открывает форму создания новой задачи.
+</div>
+
+</div>
+
+<div class="help-item">
+
+<button class="edit-btn">✏</button>
+
+<div>
+<b>Редактирование задачи</b><br>
+Позволяет изменить данные задачи.
+</div>
+
+</div>
+
+<div class="help-item">
+
+<select class="status-select" disabled style="width: 120px;">
+<option>Не готово</option>
+<option>В процессе</option>
+<option>Выполнено</option>
+</select>
+
+<div>
+<b>Статус задачи</b><br>
+Выпадающий список для изменения этапа выполнения задачи.
+</div>
+
+</div>
+
+<div class="help-item">
+
+<div style="padding: 2px 8px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; font-size: 12px;">Иван</div>
+
+<div>
+<b>Исполнитель</b><br>
+Имя человека, который отвечает за выполнение задачи.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ---------- О ПРОЕКТЕ ---------- -->
+
+<div id="page-about" class="page hidden">
+
+<div class="big-note">
+
+<h2>О проекте</h2>
+
+<p>
+Я студентка очной формы обучения Академии связи.
+</p>
+
+<p>
+Данное приложение разработано в рамках курсовой работы
+по дисциплине «Веб-технологии в информационно-коммуникационных системах».
+</p>
+
+<p>
+Приложение представляет собой простую систему
+управления задачами в формате канбан-доски.
+</p>
+
+</div>
+
+</div>
+
 
 <script src="script.js"></script>
+
+<script>
+
+const home=document.getElementById("page-home");
+const help=document.getElementById("page-help");
+const about=document.getElementById("page-about");
+
+document.getElementById("menu-home").onclick=()=>{
+home.style.display="block";
+help.style.display="none";
+about.style.display="none";
+};
+
+document.getElementById("menu-help").onclick=()=>{
+home.style.display="none";
+help.style.display="block";
+about.style.display="none";
+};
+
+document.getElementById("menu-about").onclick=()=>{
+home.style.display="none";
+help.style.display="none";
+about.style.display="block";
+};
+
+</script>
+
 </body>
 </html>

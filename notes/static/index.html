@@ -1,43 +1,208 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Заметки</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Заметки</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="header">
-    <h1>Заметки</h1>
-    <button id="add-btn" class="add-btn">+</button>
+<!-- ---------- TOPBAR ---------- -->
+<div class="topbar">
+
+    <div class="brand-block">
+        <img src="блокнотик.png" class="logo">
+        <span class="brand">БлокНотик</span>
+    </div>
+
+    <nav class="menu">
+        <a href="#" id="menu-home">Главная</a>
+        <a href="#" id="menu-help">Помощь</a>
+        <a href="#" id="menu-about">О проекте</a>
+    </nav>
+
 </div>
 
+
+<!-- ========================= -->
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+<!-- ========================= -->
+
+<div id="page-home">
+
+<div class="header">
+<h1>Новая заметка</h1>
+<button id="add-btn" class="add-btn">+</button>
+</div>
+
+
 <div id="add-form" class="note-form hidden">
-    <!-- 22 символа -->
-    <input
-        type="text"
-        id="title"
-        placeholder="Заголовок заметки"
-        maxlength="22"
-    >
 
-    <!-- ~120 символов -->
-    <textarea
-        id="description"
-        placeholder="Описание заметки"
-        maxlength="120"
-    ></textarea>
+<input
+type="text"
+id="title"
+placeholder="Заголовок заметки"
+maxlength="22"
+>
 
-    <div class="form-actions">
-        <button id="delete-btn" class="btn danger">Удалить</button>
-        <div class="spacer"></div>
-        <button id="cancel-btn" class="btn">Отмена</button>
-        <button id="save-btn" class="btn primary">Сохранить</button>
-    </div>
+<textarea
+id="description"
+placeholder="Описание заметки"
+maxlength="120"
+></textarea>
+
+<div class="form-actions">
+
+<button id="delete-btn" class="btn danger">Удалить</button>
+
+<div class="spacer"></div>
+
+<button id="cancel-btn" class="btn">Отмена</button>
+
+<button id="save-btn" class="btn primary">Сохранить</button>
+
+</div>
+
 </div>
 
 <div id="tasks-grid"></div>
 
+</div>
+
+
+<!-- ========================= -->
+<!-- ПОМОЩЬ -->
+<!-- ========================= -->
+
+<div id="page-help" class="page hidden">
+
+<div class="big-note">
+
+<h2>Как пользоваться</h2>
+
+<p>
+Этот небольшой блокнот позволяет быстро записывать идеи,
+важные дела или любые мысли.
+</p>
+
+<div class="help-item">
+
+<button class="add-btn small">+</button>
+
+<div>
+<strong>Кнопка добавления</strong><br>
+Открывает форму создания новой заметки.
+</div>
+
+</div>
+
+<div class="help-item">
+
+<button class="edit-btn">✏</button>
+
+<div>
+<strong>Редактирование</strong><br>
+Позволяет изменить текст уже созданной заметки.
+</div>
+
+</div>
+
+<div class="help-item">
+
+<input type="checkbox">
+
+<div>
+<strong>Галочка</strong><br>
+Отмечает заметку как выполненную.
+</div>
+
+</div>
+
+<p>
+Заметки располагаются на рабочем поле в виде карточек,
+которые автоматически выстраиваются в сетку.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- О ПРОЕКТЕ -->
+<!-- ========================= -->
+
+<div id="page-about" class="page hidden">
+
+<div class="big-note">
+
+<h2>О проекте</h2>
+
+<p>
+Я студент Академии связи очной формы обучения.
+</p>
+
+<p>
+Данное веб-приложение разработано в рамках курсовой работы
+по дисциплине «Веб-технологии в информационно-коммуникационных системах».
+</p>
+
+<p>
+Проект представляет собой простое веб-приложение для
+создания и хранения заметок.
+Оно позволяет быстро записывать важные и не очень мысли,
+планы или идеи.
+</p>
+
+<p>
+Приложение реализовано с использованием:
+</p>
+
+<ul>
+<li>Python + FastAPI (backend)</li>
+<li>HTML / CSS / JavaScript (frontend)</li>
+<li>REST API для взаимодействия клиента и сервера</li>
+</ul>
+
+<p>
+Основная цель проекта — демонстрация принципов разработки
+простых веб-приложений с клиент-серверной архитектурой.
+</p>
+
+</div>
+
+</div>
+
+
 <script src="script.js"></script>
+
+<script>
+
+/* переключение страниц */
+
+const home=document.getElementById("page-home");
+const help=document.getElementById("page-help");
+const about=document.getElementById("page-about");
+
+document.getElementById("menu-home").onclick=()=>{
+home.style.display="block";
+help.style.display="none";
+about.style.display="none";
+};
+
+document.getElementById("menu-help").onclick=()=>{
+home.style.display="none";
+help.style.display="block";
+about.style.display="none";
+};
+
+document.getElementById("menu-about").onclick=()=>{
+home.style.display="none";
+help.style.display="none";
+about.style.display="block";
+};
+
+</script>
+
 </body>
 </html>
